@@ -7,7 +7,9 @@ import fitz
 sys.path.insert(0, os.path.dirname(__file__))
 from ocrlines import load
 B = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PDF = '/Users/zyx/Downloads/新威考研-资料/11408相关/政治/教材_去水印/'
+from pathlib import Path as _ProjectPath
+_SUBJECT_DIR = _ProjectPath(__file__).resolve().parents[3]
+PDF = f'{_SUBJECT_DIR}/教材_去水印/'
 
 def corpus():
     cache = f'{B}/work/bigram.json'

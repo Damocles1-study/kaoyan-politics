@@ -9,7 +9,9 @@
 识别形近字错写进 _build/notes/jj_ocrfix.json（{错: 对}，对全部摘录生效）。
 """
 import json, re, sys, collections
-R = '/Users/zyx/Downloads/新威考研-资料/11408相关/政治/复盘中心/'
+from pathlib import Path as _ProjectPath
+_REVIEW_DIR = _ProjectPath(__file__).resolve().parents[2]
+R = f'{_REVIEW_DIR}/'
 OFF = 6            # 文件序号 − 印刷页码
 LIMIT = 360        # 摘录上限（字）
 

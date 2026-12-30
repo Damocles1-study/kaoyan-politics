@@ -1,6 +1,9 @@
 import fitz, re, json, collections
-SRC='/Users/zyx/Downloads/新威考研-资料/11408相关/政治/教材_去水印/1000题_试题分册.pdf'
-S='/Users/zyx/Downloads/新威考研-资料/11408相关/政治/复盘中心/_build'
+from pathlib import Path as _ProjectPath
+_REVIEW_DIR = _ProjectPath(__file__).resolve().parents[2]
+_SUBJECT_DIR = _ProjectPath(__file__).resolve().parents[3]
+SRC=f'{_SUBJECT_DIR}/教材_去水印/1000题_试题分册.pdf'
+S=f'{_REVIEW_DIR}/_build'
 PARTS=['my','mz','xg','sg','sx']
 d=fitz.open(SRC)
 NOISE=[r'^第[一二三四五]部分.{0,40}(单项选择题|多项选择题|材料分析题)\s*$', r'考研政治\s*1000题', r'^.{0,8}(单选|多选|分析)\s*$', r'^\s*\d{1,3}\s*$', r'^第[一二三四五]部分\s*$',

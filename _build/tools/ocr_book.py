@@ -1,6 +1,9 @@
 import fitz, subprocess, os, sys
-S='/Users/zyx/Downloads/新威考研-资料/11408相关/政治/复盘中心/_build'
-SRC='/Users/zyx/Downloads/新威考研-资料/11408相关/政治/教材_去水印/'
+from pathlib import Path as _ProjectPath
+_REVIEW_DIR = _ProjectPath(__file__).resolve().parents[2]
+_SUBJECT_DIR = _ProjectPath(__file__).resolve().parents[3]
+S=f'{_REVIEW_DIR}/_build'
+SRC=f'{_SUBJECT_DIR}/教材_去水印/'
 name, dpi = sys.argv[1], int(sys.argv[2])
 tag=name[:-4]
 img=f'{S}/ocrimg/{tag}'; os.makedirs(img,exist_ok=True)

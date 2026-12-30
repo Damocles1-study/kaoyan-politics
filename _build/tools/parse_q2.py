@@ -1,7 +1,9 @@
 import re, json, collections, sys
-sys.path.insert(0,'/Users/zyx/Downloads/新威考研-资料/11408相关/政治/复盘中心/_build/tools')
+from pathlib import Path as _ProjectPath
+_REVIEW_DIR = _ProjectPath(__file__).resolve().parents[2]
+sys.path.insert(0,f'{_REVIEW_DIR}/_build/tools')
 import ocrlines
-S='/Users/zyx/Downloads/新威考研-资料/11408相关/政治/复盘中心/_build'
+S=f'{_REVIEW_DIR}/_build'
 P=ocrlines.load(S+'/ocr/1000题_试题分册_dual.txt')
 PARTS=['my','mz','xg','sg','sx']
 CN='一二三四五六七八九十'

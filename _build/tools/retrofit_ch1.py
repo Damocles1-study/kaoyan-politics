@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
 # 一次性脚本：把第 1 章讲义翻新成新版式（编号徽章、qlinks、彩色关键词）
 import re
-p='/Users/zyx/Downloads/新威考研-资料/11408相关/政治/复盘中心/讲义/马原_导论与第1章.html'
+from pathlib import Path as _ProjectPath
+_REVIEW_DIR = _ProjectPath(__file__).resolve().parents[2]
+p=f'{_REVIEW_DIR}/讲义/马原_导论与第1章.html'
 s=open(p,encoding='utf-8').read()
 s=s.replace('多选 10–13、19–21','多选 10–13、18–21')
 s=re.sub(r'<h2>(\d+)\. ([^<]+)</h2>',r'<h2><span class="no">\1</span>\2</h2>',s)

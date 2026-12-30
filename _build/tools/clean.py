@@ -1,5 +1,7 @@
 import fitz, numpy as np, sys, os, time
-SRC='/Users/zyx/Downloads/新威考研-资料/11408相关/政治'
+from pathlib import Path as _ProjectPath
+_SUBJECT_DIR = _ProjectPath(__file__).resolve().parents[3]
+SRC=f'{_SUBJECT_DIR}'
 DST=SRC+'/教材_去水印'
 os.makedirs(DST,exist_ok=True)
 JOBS=[('27肖1000试题.pdf','1000题_试题分册.pdf','text'),

@@ -1,20 +1,22 @@
 import json, re, collections
-S='/Users/zyx/Downloads/新威考研-资料/11408相关/政治/复盘中心/_build'
-OUT='/Users/zyx/Downloads/新威考研-资料/11408相关/政治/复盘中心/题库/'
+from pathlib import Path as _ProjectPath
+_REVIEW_DIR = _ProjectPath(__file__).resolve().parents[2]
+S=f'{_REVIEW_DIR}/_build'
+OUT=f'{_REVIEW_DIR}/题库/'
 Q=json.load(open(S+'/work/questions2.json')); A=json.load(open(S+'/work/answers.json'))
 amap={(a['part'],a['t'],a['no']):a for a in A}
-FIX=json.load(open('/Users/zyx/Downloads/新威考研-资料/11408相关/政治/复盘中心/_build/notes/manual_fix.json'))
+FIX=json.load(open(f'{_REVIEW_DIR}/_build/notes/manual_fix.json'))
 MY={}
 import glob
-for _f in sorted(glob.glob('/Users/zyx/Downloads/新威考研-资料/11408相关/政治/复盘中心/_build/notes/my_*.json')):
+for _f in sorted(glob.glob(f'{_REVIEW_DIR}/_build/notes/my_*.json')):
     MY.update(json.load(open(_f,encoding='utf-8')))   # my_notes.json(马原导论+ch1) + my_ch2.json … 每章一份
 # 📗 精讲原文：书上只给答案＋出处的题，由 jj_extract.py 按出处从精讲精练抽的考点原文（键＝题 id）
-try: JJ=json.load(open('/Users/zyx/Downloads/新威考研-资料/11408相关/政治/复盘中心/_build/notes/jj.json',encoding='utf-8'))
+try: JJ=json.load(open(f'{_REVIEW_DIR}/_build/notes/jj.json',encoding='utf-8'))
 except FileNotFoundError: JJ={}
 META={'my':('马克思主义基本原理','马原'),'mz':('毛泽东思想和中国特色社会主义理论体系概论','毛中特'),
       'xg':('习近平新时代中国特色社会主义思想概论','习概'),'sg':('中国近现代史纲要','史纲'),'sx':('思想道德与法治','思法')}
-OCRFIX=json.load(open('/Users/zyx/Downloads/新威考研-资料/11408相关/政治/复盘中心/_build/notes/ocr_fix.json',encoding='utf-8'))
-OCRFIX.update(json.load(open('/Users/zyx/Downloads/新威考研-资料/11408相关/政治/复盘中心/_build/notes/ocr_fix_static.json',encoding='utf-8')))
+OCRFIX=json.load(open(f'{_REVIEW_DIR}/_build/notes/ocr_fix.json',encoding='utf-8'))
+OCRFIX.update(json.load(open(f'{_REVIEW_DIR}/_build/notes/ocr_fix_static.json',encoding='utf-8')))
 # 逐题文字订正（三方比对后人工确认）与「请对照习题本」标注（修不了 / 原扫描模糊的题）
 TFIX={k:v for k,v in json.load(open(S+'/notes/text_fix.json',encoding='utf-8')).items() if not k.startswith('_')}
 CHK={k:v for k,v in json.load(open(S+'/notes/check_book.json',encoding='utf-8')).items() if not k.startswith('_')}
@@ -106,7 +108,7 @@ for a in A:
     data[a['part']].append(item)
 # ---- 讲义 ↔ 题目：解析每份讲义每节的 qlink，把「本题知识点」登记回题目 ----
 import os, html as _h
-ROOT='/Users/zyx/Downloads/新威考研-资料/11408相关/政治/复盘中心/'
+ROOT=f'{_REVIEW_DIR}/'
 LK={}
 for lf in sorted(set(v for d in LECT_ALL().values() for v in d.values())):
     src=open(ROOT+lf,encoding='utf-8').read()

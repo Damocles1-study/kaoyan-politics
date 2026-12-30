@@ -3,7 +3,9 @@
 用法：python3 merge_notes.py 补丁.json
 （中文直接写在 heredoc 里会撞编码问题，所以补丁一律先落成文件。）"""
 import json, sys
-N = '/Users/zyx/Downloads/新威考研-资料/11408相关/政治/复盘中心/_build/notes/'
+from pathlib import Path as _ProjectPath
+_REVIEW_DIR = _ProjectPath(__file__).resolve().parents[2]
+N = f'{_REVIEW_DIR}/_build/notes/'
 
 def merge(fn, upd):
     try: d = json.load(open(N + fn, encoding='utf-8'))

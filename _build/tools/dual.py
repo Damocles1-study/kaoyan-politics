@@ -2,10 +2,13 @@
 # 试题分册双源合并（v2）：版面 / 行序用 Vision，文字内容优先用 PDF 自带文字层（字符准确率明显更高）；
 # 只有文字层这一行明显更差（生僻字更多＝坏页）才保留 Vision。顺带从两源差异里学习 Vision 形近字纠错表 → notes/ocr_fix.json
 import fitz, collections, sys, re, json, difflib
-sys.path.insert(0,'/Users/zyx/Downloads/新威考研-资料/11408相关/政治/复盘中心/_build/tools')
+from pathlib import Path as _ProjectPath
+_REVIEW_DIR = _ProjectPath(__file__).resolve().parents[2]
+_SUBJECT_DIR = _ProjectPath(__file__).resolve().parents[3]
+sys.path.insert(0,f'{_REVIEW_DIR}/_build/tools')
 import ocrlines
-B='/Users/zyx/Downloads/新威考研-资料/11408相关/政治/复盘中心/_build'
-d=fitz.open('/Users/zyx/Downloads/新威考研-资料/11408相关/政治/教材_去水印/1000题_试题分册.pdf')
+B=f'{_REVIEW_DIR}/_build'
+d=fitz.open(f'{_SUBJECT_DIR}/教材_去水印/1000题_试题分册.pdf')
 V=ocrlines.load(B+'/ocr/1000题_试题分册.txt')
 freq=collections.Counter()
 for b in ['1000题_解析分册','背诵手册_上册','背诵手册_下册','精讲精练']:

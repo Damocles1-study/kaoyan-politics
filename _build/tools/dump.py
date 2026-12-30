@@ -1,7 +1,9 @@
 # 用法：python3 dump.py my 2   → 紧凑打印某科某章全部选择题（写讲义 / 秒杀笔记前通读用）
 import json,sys
 p,ch=sys.argv[1],int(sys.argv[2])
-s=open(f'/Users/zyx/Downloads/新威考研-资料/11408相关/政治/复盘中心/题库/data_{p}.js').read()
+from pathlib import Path as _ProjectPath
+_REVIEW_DIR = _ProjectPath(__file__).resolve().parents[2]
+s=open(f'{_REVIEW_DIR}/题库/data_{p}.js').read()
 for x in json.loads(s.split('=',2)[2].rstrip().rstrip(';'))['qs']:
     if x['ch']!=ch or x['t']=='e': continue
     stem=x['stem'].replace('\n',' ')

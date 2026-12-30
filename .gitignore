@@ -3,3 +3,12 @@ _build/ocr/
 _build/work/
 _build/ocrimg/
 __pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.env
+.env.*
+*.pem
+*.key
+playwright-report/
+test-results/

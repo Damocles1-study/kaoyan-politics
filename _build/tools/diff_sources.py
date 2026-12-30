@@ -1,10 +1,13 @@
 # -*- coding: utf-8 -*-
 # 对比试题分册「Vision 识别」与「PDF 自带文字层」逐行差异，抽样看哪一方更可靠
 import fitz, sys, random, difflib
-sys.path.insert(0,'/Users/zyx/Downloads/新威考研-资料/11408相关/政治/复盘中心/_build/tools')
+from pathlib import Path as _ProjectPath
+_REVIEW_DIR = _ProjectPath(__file__).resolve().parents[2]
+_SUBJECT_DIR = _ProjectPath(__file__).resolve().parents[3]
+sys.path.insert(0,f'{_REVIEW_DIR}/_build/tools')
 import ocrlines
-B='/Users/zyx/Downloads/新威考研-资料/11408相关/政治/复盘中心/_build'
-d=fitz.open('/Users/zyx/Downloads/新威考研-资料/11408相关/政治/教材_去水印/1000题_试题分册.pdf')
+B=f'{_REVIEW_DIR}/_build'
+d=fitz.open(f'{_SUBJECT_DIR}/教材_去水印/1000题_试题分册.pdf')
 V=ocrlines.load(B+'/ocr/1000题_试题分册.txt')
 pairs=[]
 for pi in sorted(V):

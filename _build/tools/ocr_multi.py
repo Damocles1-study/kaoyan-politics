@@ -1,8 +1,11 @@
 # 同一本书多跑几遍不同分辨率的 Vision 识别，供 ocr_vote.py 逐字投票
 # 用法：python3 ocr_multi.py 书名.pdf 模式   模式 = d250（按 250dpi 渲染）| raw（直接取扫描原图）
 import fitz, subprocess, os, sys
-S='/Users/zyx/Downloads/新威考研-资料/11408相关/政治/复盘中心/_build'
-SRC='/Users/zyx/Downloads/新威考研-资料/11408相关/政治/教材_去水印/'
+from pathlib import Path as _ProjectPath
+_REVIEW_DIR = _ProjectPath(__file__).resolve().parents[2]
+_SUBJECT_DIR = _ProjectPath(__file__).resolve().parents[3]
+S=f'{_REVIEW_DIR}/_build'
+SRC=f'{_SUBJECT_DIR}/教材_去水印/'
 name, mode = sys.argv[1], sys.argv[2]
 tag=name[:-4]
 img=f'{S}/ocrimg/{tag}_{mode}'; os.makedirs(img,exist_ok=True)
