@@ -4,9 +4,16 @@
 
 我备考时用它把讲义和做题放到同一次复习里。借助 AI 维护的五科题库可以按小节练习，也可以整卷自测。
 
+[![在「哲学基本问题」这一节读完对照表，就能从下方进入对应的 6 道练习。](./docs-preview/screen.jpg)](https://damocles1-study.github.io/kaoyan-politics/讲义/马原_导论与第1章.html#d1)
+
+*页面截图 · 在「哲学基本问题」这一节读完对照表，就能从下方进入对应的 6 道练习。 点击图片进入页面。*
+
+<details>
+<summary>展开图解</summary>
+
 [![从讲义进入三道单选、三道多选，做完返回原位](./docs-preview/guide.svg)](https://damocles1-study.github.io/kaoyan-politics/讲义/马原_导论与第1章.html#d1)
 
-*点图回到第 1 节讲义。图为操作示意。*
+</details>
 
 **读到「哲学基本问题」，先合上讲义说一遍。「谁是第一性」和「能不能认识世界」分别划分哪两种观点？**
 
