@@ -1,151 +1,45 @@
-# 政治复盘中心（2027 考研）
+# 政治复盘中心
 
-[打开复盘中心](https://damocles1-study.github.io/kaoyan-politics/) · [从马原第一章开始](https://damocles1-study.github.io/kaoyan-politics/讲义/马原_导论与第1章.html#d1) · [整卷模考](https://damocles1-study.github.io/kaoyan-politics/套卷/套卷.html) · [查看练习统计](https://damocles1-study.github.io/kaoyan-politics/题库/统计.html)
+**[在线体验 · 图书馆的队伍为什么变短了？](https://damocles1-study.github.io/kaoyan-politics/讲义/演示.html)** · [打开复盘中心](https://damocles1-study.github.io/kaoyan-politics/) · [整卷模考](https://damocles1-study.github.io/kaoyan-politics/套卷/套卷.html) · [练习统计](https://damocles1-study.github.io/kaoyan-politics/题库/统计.html)
 
-我备考时用它把讲义和做题放到同一次复习里。借助 AI 维护的五科题库可以按小节练习，也可以整卷自测。
+我备考时常常读完一节，想找几道对应的题练手。这个复盘中心把题号放到了讲义末尾。做完可以带着进度回到刚才那一段。
 
-[![在「哲学基本问题」这一节读完对照表，就能从下方进入对应的 6 道练习。](./docs-preview/screen.jpg)](https://damocles1-study.github.io/kaoyan-politics/讲义/马原_导论与第1章.html#d1)
+[![图书馆案例讲义和本节三题，完成练习后返回，单选、多选和整节都显示勾号](docs/screenshots/lesson.png)](https://damocles1-study.github.io/kaoyan-politics/讲义/演示.html#practice)
 
-*页面截图 · 在「哲学基本问题」这一节读完对照表，就能从下方进入对应的 6 道练习。 点击图片进入页面。*
+讲义里的平均等待时间从 7 分钟降到 4 分钟，客流也少了近一半。到底是新窗口起了作用，还是人变少了？先想好自己的判断，再点「本节一起刷」。图中三个勾表示相关题都做过，答错的也算一次作答。
 
-<details>
-<summary>展开图解</summary>
+> 本页截图取自 Chrome 实际运行的原创小节。情境、数字与三道题均为演示编写，复用正式讲义和练习引擎。演示记录只存在当前标签页，不计入正式统计。
 
-[![从讲义进入三道单选、三道多选，做完返回原位](./docs-preview/guide.svg)](https://damocles1-study.github.io/kaoyan-politics/讲义/马原_导论与第1章.html#d1)
+## 想不起一句话时，先留几个提示
 
-</details>
+[![打开背诵模式后，四处关键词已揭开两处，底部面板还能按颜色调整遮挡范围](docs/screenshots/recite.png)](https://damocles1-study.github.io/kaoyan-politics/讲义/演示.html)
 
-**读到「哲学基本问题」，先合上讲义说一遍。「谁是第一性」和「能不能认识世界」分别划分哪两种观点？**
+点「背诵模式」，试着复述留白处。点一个色块只看那里，按 **N** 逐个揭开。也可以只遮住绿色的方法和橙色的易错点。
 
-在这一节末尾点「本节一起刷」，会取出相关的 3 道单选和 3 道多选。答完点「回讲义原位」，刚才的段落和已做题数就在眼前。只想练某种题型，可以直接点旁边的题号。
+## 做完这一节，再回到那句话
 
-## 备考中逐步调整的功能
+[试做两道单选和一道多选](https://damocles1-study.github.io/kaoyan-politics/题库/演示.html?p=my&t=all&ch=1&fm=one)。单选点击即判，多选可以改选，提交后才判分。
 
-第一版从五科题库和马原讲义起步。讲义逐渐补齐后，每一节都需要能带着题号进入练习，再回到原来的阅读位置。题库文字也经过校对，比对 PDF 文字层、图像识别结果与原书页图后，曾集中订正 95 处。遇到仍有疑问的字词，按「对照习题本」提示复核。后来这套往返方式也用到了整卷模考，在题目下点「本题知识点」即可查阅对应讲义，关掉后接着看原题。分析题由自己估分。
+[![第 1 题误选 A，解析提示还缺少对照条件，下方链接可回到对应小节](docs/screenshots/feedback.png)](https://damocles1-study.github.io/kaoyan-politics/题库/演示.html?p=my&t=all&ch=1&fm=one)
 
-[首版题库](https://github.com/Damocles1-study/kaoyan-politics/commit/08135bc5220dac5c69d927de02a78ec0656cbb38) · [讲义与练习往返](https://github.com/Damocles1-study/kaoyan-politics/commit/68162affa6cade5039aff50ea2c62fc5e587b458) · [题库校对](https://github.com/Damocles1-study/kaoyan-politics/commit/3230701308fbcc51f2964eae0770e5fdc24e2899) · [套卷内查讲义](https://github.com/Damocles1-study/kaoyan-politics/commit/a01c9ee2794c9a7c414a0ccdbbcb95acb5962934)
+选 A 把两件同时发生的事当成了唯一的因果关系。点「本题知识点」重读原段，或做完三题再点「回讲义原位」。从长讲义中途跳出去时，也能接着往下读。
 
-## 使用与维护手册
+## 三题做对两题，为什么只得一半分？
 
-<details>
-<summary>展开目录、离线使用、题库结构和历次调整</summary>
+[![模考交卷后显示答对两道单选、多选漏选，得分为 2 分，满分 4 分](docs/screenshots/score.png)](https://damocles1-study.github.io/kaoyan-politics/题库/演示.html?p=my&t=all&ch=1&fm=exam)
 
-纯静态网站，离线可跑、无外部依赖。线上：<https://damocles1-study.github.io/kaoyan-politics/>
+在[三题模考](https://damocles1-study.github.io/kaoyan-politics/题库/演示.html?p=my&t=all&ch=1&fm=exam)中，两道单选各 1 分，多选 2 分。图中多选少选了一项，按题数算正确率约 67%，按分值算得分率 50%。点「错题再练」只做漏掉的那一题。
 
-## 目录
+## 为什么讲义要记住来路
 
-| 路径 | 内容 |
-|---|---|
-| `index.html` | 首页：倒计时、分值地图、模块入口、章节总表（读 `题库/meta.js` ＋ 本机记录动态生成）、60 天计划 |
-| `题库/刷题.html` ＋ `engine.js` | 1000 题刷题引擎 v2，四种刷法 `fm`：`one` 逐题（当场判）/ `flow` 连刷（一页一组、每题当场判）/ `exam` 模考（整组交卷再判，可按考场节奏限时，错题一键再练）/ `read` 背题。URL 参数：`p`(my/mz/xg/sg/sx/all) `t`(s/m/e/all) `ch` `mode`(seq/undone/wrong/rand 随机打乱) `fm` `n`(每组题数 10/20/30/50，0＝整章) `q`(跳到题 id)；旧链接 `view=read` 仍有效；**从讲义跳来**另带 `ids`(只刷本节这几题) `back`(回程 `../讲义/xx.html#dN`，只认站内讲义) `lab`(节名)——这三个由 `common.js` 运行时给讲义的 `qlink` 补上，**写讲义时照旧只写 `p/t/ch/q`** |
-| `题库/data_*.js` | 五科题库（`window.POL.<科>`），**由 `_build/tools/build_data.py` 生成，别手改** |
-| `题库/meta.js` | 首页 / 统计页用的轻量目录（章名、题号区间、讲义登记、秒杀笔记数） |
-| `套卷/套卷.html` ＋ `paper.js` | **整卷模考**（2026-11-16）：肖八 8 套 ＋ 2024–2026 真题 ＋ **押题卷 3 套**。交卷（或背题）后每道选择题有 ⚡秒杀 · 打个比方 · 口诀 · 新口径提醒，分析题有答题骨架 ＋ 卷面要点；**「📖 本题知识点」点一下在本页弹出讲义那一节**，关掉回原题，「整页打开」带 `?pb=卷-题号` 去讲义、讲义页出「← 回套卷第 N 题」，回来还原交卷后的样子并定位到该题。列表页（每卷最好 / 最近成绩、未交卷草稿）→ `?k=卷` 整卷作答（可选不限时 / 50 分钟 / 3 小时，到点自动交卷；草稿刷新不丢）→ 交卷按马 / 毛 / 习 / 史 / 思 / 时政拆账、丢分最多的科直达 1000 题错题本；分析题写关键词（存本机）＋ 参考答案 ＋ 0–10 自估分，算全卷总分；`?k=卷&read=1` 背题；`?wrong=1` 跨卷错题重练（连对 2 次出本）。科目按 2024 起的固定题号分布标注 |
-| `套卷/data_papers.js` | 由 `_build/tools/build_papers.py` 生成，**别手改** |
-| `题库/统计.html` | 按科按章正确率、错题本入口、记录导出 / 导入（换设备用） |
-| `题库/答题卡.html` | 题号与纸质书一一对应（自动校验无缺号）；纸上做完逐题点选一键批改；答案速查默认遮挡 |
-| `背诵/背诵卡.html` ＋ `cards.js` | 3D 翻面问答卡（没记住 / 模糊 / 记住三档；智能 · 顺序 · 只背不熟三种出卡；挖空遮挡列表），**卡片由构建脚本从每份讲义的 `table.onepage` 自动抽取** |
-| `背诵/夜背.html` ＋ `data_night.js` | **三科夜背**（2026-11-25，同日按用户要求改成「只背真题要的」）：11/25–12/19 共 25 晚（一轮 14 晚 → 二轮 7 晚只回来标了不熟的 ＋ 大题框架 → 冲刺 3 晚 → 12/19 晚 408）。政治＝十六原理 / 思法十四专题 / 讲义金框的「框架 ＋ 完整背法」、四类大题通用模板、2024–2026 真题大题答案、帽子对照表；408＝练习系统 2009–2025 真题选择题拆出的对错判断句（带书上依据）与概念题「题干 → 答案」；英语＝词库里的正文高频词、选项词、态度词（配真题原句）、2012–2025 翻译划线句（句式 ＋ 采分片段译法 ＋ 参考译文）、作文完整模板与范文短语。`data_night.js` 由 `python3 _build/tools/build_night.py` 生成，**别手改**：它读兄弟仓库的 `408/复盘中心/练习系统/data_*.js` 与 `英语一/阅读复盘/`，要在完整的本地资料目录里跑；手写模板在 `_build/tools/night_hand.py`。首页底部有入口卡 |
-| `背诵/哲学十六原理.html` | 34 题马原分析题 16 条原理背诵卡 |
-| `背诵/思法十四专题.html` | 37 题思法分析题 14 个专题背诵卡（背诵手册下册 P67–74）＋ 青年落脚句；卡上的「1000 题里练它」也带回程 |
-| `讲义/` | 每章知识讲解（自编）。登记到 `build_data.py` 的 `LECT` 后首页总表自动出链接 |
-| `秒杀/选择题秒杀.html` | 八类干扰项 ＋ 马原易混提法表 |
-| `大题/分析题答题法.html` | 五道大题套路、设问模板、卷面规范、必背清单（勾选存本机） |
-| `assets/style.css` | 共享样式（**日式漫画风**：墨线分格＋偏移硬投影、网点、页眉集中线、黑底斜切小标题，深浅两套变量；翻页式跨页擦除、分格砸入、判卷红笔印章，尊重「减弱动效」。**改了它就把各页引用里的 `?v=` 版本号一起改**，否则 Pages 缓存会让新页面配旧样式）：批注 `.key/.mine/.trap/.bg/.link/.img/.miao/.mem`、大题三层 `.think/.paper/.notekeep`、**关键词六色** `.kw`红必背 `.kd`蓝概念 `.kt`紫时间人物著作 `.km`绿方法论 `.kx`橙易错 `.kn`金数字 |
-| `assets/common.js` | 讲义自动图例、目录浮钮、分段控件滑块（`window.PolUI.seg`）、**背诵模式**：彩色关键词变同色挖空条，可按颜色筛选、随机遮一半、「揭开下一个」（键盘 N） |
-| `_build/` | 题库构建管线（见下） |
+[第一版](https://github.com/Damocles1-study/kaoyan-politics/commit/08135bc5220dac5c69d927de02a78ec0656cbb38)有五科题库和开头几节讲义。内容多起来以后，按整章刷题常常会遇到还没读到的部分。于是把每节的题号、讲义地址和段落标题[一同带进练习页](https://github.com/Damocles1-study/kaoyan-politics/commit/68162affa6cade5039aff50ea2c62fc5e587b458)。后来做整卷也想随时回查，便加了[知识点弹窗](https://github.com/Damocles1-study/kaoyan-politics/commit/a01c9ee2794c9a7c414a0ccdbbcb95acb5962934)，关掉后仍在原题。
 
-## 本机记录（localStorage）
+另一个问题是识别错字。「具有」和「只有」只差一个字，判断却可能相反。一次[校对记录](https://github.com/Damocles1-study/kaoyan-politics/commit/3230701308fbcc51f2964eae0770e5fdc24e2899)里，用 PDF 文字层、Vision 识别结果和原页图像相互比对，集中订正了 95 处。仍有疑问的选项保留「对照习题本」提示。部分分析题因原资料缺页只保留了答案，整卷分析题需要自己估分。
 
-- `pol_rec_v1`：`{题id: {n 作答次数, ok 最近对错, w 累计错次, streak 连对次数, pick, self(分析题自评), ts}}`；**连对 2 次自动出错题本**。
-- 题卡上的「做过 n 次 · ✔对 ✘错」：累计对次＝`n − w`（不另存字段，老记录直接可用）。
-- `pol_daily_v1`：每日刷题流水 `{'2026-10-26': {n 作答次数, ok 答对次数, p:{科: [n, ok]}, est?}}`，由 `common.js` 的 `PolUI.logDaily` 在刷题页 / 答题卡每判一题时记一笔；统计页据此画「每日作答量（对/错堆叠柱）＋ 每日正确率」两张趋势图。上线前的日子第一次读取时按每题最后一次作答日期补出，标 `est`（图上写「估」）。导出 / 导入会连同这份流水一起搬。
-- `pol_pref_v1`：上次的科目 / 题型 / 章节 / 刷法 `fm` / 每组题数 `n` / 是否限时 `timed`。`pol_exam_v1`：模考未交卷的作答草稿（刷新不丢，12 小时过期）。
-- `pol_recite_v2`：背诵模式开关与遮哪几种颜色。`pol_cards_v1`：背诵卡记忆（`k`：0 没记住 · 1 模糊 · ≥2 已熟）。`pol_memo_v1`：大题必背清单勾选。`pol_ph16_v1` / `pol_sx14_v1`：十六原理 / 思法十四专题的「✓ 背熟」勾选。
-- 整卷模考另存四个键，**不进 `pol_rec_v1`**（免得首页「1000 题已做」虚高）：`pol_paper_v1` 成绩台账 `{卷: [{ts, obj, s, m, by:{科:[得,满]}, dur, ex:[5 道自估分]}]}` · `pol_paper_rec_v1` 逐题 `{卷-题号: {n,w,ok,pick,streak,ts}}` · `pol_paper_essay_v1` 分析题作答文字 · `pol_paper_ex_v1` 自估分；未交卷草稿 `pol_paper_draft_v1`（24 小时过期）。每日流水照记（id 记成 `科-paper-卷-题号`，科目分账照常）。统计页导出 / 导入会带上前四个。
-- `pol_night_v1`：三科夜背 `{m:{条目id: 0 没记住 / 1 模糊 / 2 记住}, done:{晚: ts}, mode:{晚: read/test}, t:{晚: 计时秒数}, tk:{晚:序号: 1}}`，不进统计页的导出。
-- `pol_time_v1`：学习时长 `{'2026-11-01': 秒数}`，`assets/study_time.js` 记（页面在前台且 5 分钟内有操作才计，多标签不重复）。每页顶部显示今日 / 累计，点开看近 14 天；页面放 `<div id="stHome"></div>` 就出完整面板（首页、统计页）。导出 / 导入会一起搬，同一天取较大值。
-- 首页顶部的切换条链到英语一复盘中心（`kaoyan-english` 的 Pages），英语首页顶部也链回本站。
+## 使用与维护
 
-## 三个主题（2026-11-01）
+- 网页由原生 HTML、CSS、JavaScript 构成，借助 AI 持续开发。在已有源码根目录运行 `python3 -m http.server 8002 --bind 127.0.0.1`，打开 `http://127.0.0.1:8002/`。整卷讲义弹窗需要通过 HTTP 读取相邻页面。
+- 正式练习进度保存在本机浏览器中。[整卷成绩与分章练习分开记账](https://github.com/Damocles1-study/kaoyan-politics/commit/b89968d058aae642551cf693acedc9f1be044d1c)。换设备前可到统计页导出，导出范围和模考草稿的限制见[维护说明](docs/maintenance.md)。
+- [讲义链接检查](tests/links.cjs)逐页检查原有 39 个讲义页的 665 个练习入口和 1,161 条已有的题目知识点回链。[交互测试](tests/study.cjs)另测遮词、回跳、成绩、错题和手机触摸操作。
 
-**阅读面板**：右下角浮钮（有 ≥4 节的页是「☰ 目录」，其余页是小圆钮；顶部「🎨 主题」打开的也是它）里放目录（亮当前节）、主题、背景色、学习时长，面板开着可以继续滚动。存本机 `pol_skin_v1`（`{skin, hall, turn, still, tint}`），不影响做题记录。
-
-**背景色**（漫画、笔记各存一份，画展不用）：`tint` 0–100，0＝样式表原样（「标准」档），另有米黄 30 / 杏黄 60 / 羊皮 100 三档和滑杆。终点值在 `skin.js` 的 `TINT` 表，按比例插值写到 `html` 行内变量，文字和六色同步压深保住对比度；样式表改了纸面色不用改这张表（起点运行时读）。
-
-`assets/skin.js` 在 `<head>` 同步执行定主题，样式全在 `assets/skin.css`。
-
-- **日式漫画**（默认）：就是 `style.css` 本身，`skin.css` 不碰它。
-- **手绘笔记** `html[data-skin="notes"]`：方格本、胶带、荧光笔、红蓝笔批注；系统深色时是黑板。字体运行时取霞鹜文楷（jsDelivr）和 Long Cang、Caveat（Google Fonts），取不到退回系统楷体。
-- **艺术画展** `html[data-skin="gallery"]`：整页站在一幅流动的画里，分星夜厅 `data-hall="vg"`（永远夜色）和金箔厅 `data-hall="mu"`（奶油与金，系统深色时转暗）。默认首页、题库、秒杀走星夜，讲义、背诵、大题走金箔；面板里可锁定展厅、换一幅、在「流动 / 静帧」间切换（存 `still`）。场景在 `assets/gallery.js`，只有进画展才加载：
-  - **画面**（WebGL2）：笔触顺着自身纹理流动、油彩随鼠标受光、星光呼吸、星夜厅水面倒影、金箔厅金箔反光、溶解换画。没有 WebGL2 时退回静态图（`data-gx-static`），减弱动效或静帧时只画一帧；读书不动时降到约 25 帧。
-  - **联动**：滚动推镜并把背景退到焦外；读到新一节镜头换位（停靠点是 `skin.js` 里 `ART` 的 `f`）；左边星图导航；首页悬停模块换背景（`gallery.js` 的 `MOD`）；判题时光线回应；跨页是螺旋仪飞到中央、光圈合拢再打开。
-  - **模块**：没有方框，内容铺在羽化的光晕（`--veil`）上。必背＝题刻 · 潜台词＝竖排旁注 · 陷阱＝缺角铭牌 · 串联＝星线 · 比方＝拱窗 · 秒杀＝星芒 · 背诵框架＝卷轴框 · 首页模块＝错落悬挂的小画 · 选项＝图录条目 · 题号＝星点 · 背诵卡＝塔罗牌。
-
-**新页面**：在 `style.css` 那行下面加 `<link rel="stylesheet" href="…assets/skin.css?v=N">` 和 `<script src="…assets/skin.js?v=N"></script>`；改这两个文件要提 `?v=`，改 `gallery.js`、`study_time.js` 要提 `skin.js` 里的 `VER`。**六色关键词的含义不能变**；页面里新写的硬投影用 `var(--drop)`，新写的深色标签要在 `skin.css` 两个主题各加一条；夹在 `.wrap` 直接子级的新散件要加进画展的光晕选择器，否则字会直接压在画上。
-**展品**：`_build/tools/build_skin_art.py` 出小图（模块小画、手机背景），`build_skin_hd.py` 出 `art/hd/` 的 1920px 版（WebGL 材质，共约 5.7MB，每页只加载用到的一两张），都是维基共享资源的公有领域原作（来源见 `art/CREDITS.md`）；小矢量由 `build_skin_svg.py` 生成。
-**验收**：后台窗格里动画会停在第 0 帧，量几何和截图前先 `document.getAnimations().forEach(a=>a.finish())`，否则会假报横滚、截图发白。
-
-## 写一章的固定流程（续做照这个来）
-
-1. `python3 _build/tools/dump.py <科> <章>` 通读本章全部选择题（紧凑格式）。
-2. 写 `_build/notes/<科>_ch<N>.json` 逐题秒杀笔记（键＝题 id，值可含 HTML 与六色类名）。
-3. 写 `讲义/<科>_第N章.html`：每节 `<section class="card" id="dN">`，节末 `<div class="qlinks">` 里用 `qlink` 写「单选 9–11」「多选 3–4、9」——**构建脚本据此把「本题知识点」反向登记到每道题**；末节放 `table.onepage` 一页纸（自动进背诵卡）。
-4. 在 `build_data.py` 的 `LECT_ALL()` 登记该章 → 重建 → 检查「no lk / no note」都为空、笔记与答案字母零冲突 → 375px 实测 → commit＋push。
-
-## 重建题库
-
-```bash
-python3 _build/tools/build_data.py
-```
-
-- **题库文字订正**（2026-10-26）：`_build/notes/text_fix.json`＝逐题 `[字段, 原文, 改为]`（字段 stem / A–D），在 `fix()`+`tail()` 之后套用，原文找不到会打印 `TEXTFIX MISS`。来源是三方比对：**PDF 文字层 × 本机 Vision 识别 × 原书页图**——文字层本身也有 OCR 错（「宜传」「戏盲说」「政治安全足国家安全」都是文字层的错），两路识别不一致的地方才回页图定夺。修不了 / 原扫描模糊的题写进 `_build/notes/check_book.json`（`{题id: {q: 题干上方说明, opts: {字母: 说明}}}`），刷题页在题干上方挂说明条、在选项后挂「📖 对照习题本 P..」。
-- 输入：`_build/work/questions2.json`（试题）＋ `answers.json`（解析）＋ `_build/notes/manual_fix.json`（人工转录的坏页题）＋ `_build/notes/my_*.json`（⚡秒杀笔记，键＝题 id；马原按章 `my_notes.json`/`my_ch*.json`，其余四科「书上无解析题」先补在 `my_mz/xg/sg/sx.json`，**以后写该科讲义时同 id 的新笔记放进后排序的文件即可覆盖**）＋ `_build/notes/jj.json`（📗 精讲原文，见下）。
-- **📗 精讲原文**：1000 题里有 182 道题书上只给「答案＋出处」、没有简析和点拨。`python3 _build/tools/jj_extract.py` 按出处页码和考点号从 `_build/ocr/精讲精练.txt` 截出考点段落（整段只存本地 `_build/work/jj_blocks.json`），再按 `notes/jj_pick.json` 挑句（`{题id: "0,3-5"}` 或 `{题id: {"t": 手写整段}}`，`""`＝段落不对口、不挂）、套 `notes/jj_ocrfix.json` 改识别错，写出 `notes/jj.json`（公开的只有挑出的几句）。挑句时用 `jj_extract.py dump 题id…` 看带编号的句子。**改完 pick 先跑 jj_extract 再跑 build_data。** 中文补丁一律先落成 JSON 文件再用 `merge_notes.py` 合并（heredoc 里写中文会撞编码问题）。
-- 从头再来：`ocr_book.py`（本机 Vision OCR，走 `osascript -l JavaScript ocr.js`，Swift 工具链坏了别用 swiftc）→ `dual.py`（试题：版面用 Vision、**文字优先用 PDF 自带文字层**，并学习形近字纠错表 `notes/ocr_fix.json`）→ `parse_q2.py` → `parse_a.py` → `build_data.py`（套用 `ocr_fix.json`＋人工表 `ocr_fix_static.json`）。
-- ⚠️ Vision 在这批扫描上常见形近字错：革→草、国→困/图、为→力、党→觉、善→普、事→小/水/班，以及**「具有」→「只有」这种改变题意的错**——只靠生僻字率抓不到，所以试题以文字层为准。
-- `_build/ocr/`、`_build/work/` 是整本书的识别文字，**只留本地，不推 GitHub**（.gitignore）。
-
-## 整卷数据（肖八 ＋ 近 3 年真题）
-
-```bash
-python3 _build/tools/build_papers.py      # 只改了校对时跑这一句
-```
-
-- 源：`政治/教材_去水印/八套卷_试题册.pdf`、`八套卷_解析册.pdf`（`_build/tools/clean.py` 的 `fxwm` 模式：扫描王导出的 PDF 每页＝一张整页扫描图 ＋ 标了 Watermark 的页眉文字 ＋ 个别页一张二维码小图，只保留扫描图那一笔，顺手去掉加密）与 `近3年真题试卷.pdf`。
-- **没有文字层，识别靠本机 Vision，而且这套扫描的字体笔画糊，单遍识别每百字错 2–4 个**。所以每本跑三遍：`ocr_book.py`（150dpi）＋ `ocr_multi.py 书 d250` ＋ `ocr_multi.py 书 raw`（直接取扫描原图），再 `ocr_vote.py 书` 按坐标配对、逐字对齐、分歧处用 1000 题＋精讲＋背诵手册的二元字频打分 → `_build/ocr/<书>__vote.txt`。图像增强（灰度 / 锐化 / 放大）试过，没用。
-- `parse_papers.py` → `_build/work/papers_raw.json`（肖八）＋ `papers_zt.json`（真题）。题号被装订线吃掉时按「上一题四个选项已齐 ＋ 这一行顶格」补认。**肖八答案两路互证**：逐题「N.答案 X」与每套卷首的答案速查表，8×33 题零冲突。
-- **人工校对**：`python3 _build/tools/dump_paper.py 卷 [起 止] [s/o/j/e]` 出通读稿 → 错字写进 `_build/notes/papers_fix/<卷>.json`（`{卷: {题号: {字段: [[原, 改], …] 或 "=整段"}}}`，字段 stem / A–D / jx / ea）→ 重建，`FIX MISS` 要清零。全书反复出现的形近字（人/入、正碗、繁体字）写在 `global.json`，在逐题校对之前套用——**人→入 是带后文判断的正则**（「促进人的」「吸引人才」不能改）。读不准的地方用 `crop_page.py 书 页 上 下 out.png` 截原图看。
-- **真题选择题解析**取自《讲真题》解析分册：`parse_papers.parse_jzt()` 按「N. 答案 X 【年份-题号】」标签切出试题简析 ＋ 名师点拨 → `_build/work/jzt.json`，构建时挂到同号真题（`jxsrc` 记页码）。2024–2026 共 84 道有解析（时政题、提法已变的旧题讲真题不收），**讲真题的答案与试卷答案页逐题互证零冲突**。⚠️ 讲真题页眉「第一部分 · 马克思主义基本原理」曾被当成章节标题把解析截断；页边竖排的「马原 / 史纲」单字会混进行首挡住题号；页脚有分销商广告行（「关注公众号…包邮」）——三处都已在 `parse_jzt` 里过滤。
-- **校对结果（2026-11-16）**：肖八 8 套 ＋ 真题 3 套全部逐题通读校对（`_done: true`），读不准的地方都截原图核对过。肖八解析册最后一页（第八套 36–38 题答案）扫描时整页倒置，转正后对图重录。
-- 2026 年真题卷书上写「材料分析题参考答案后期推送」，页面显示「暂无官方答案」。
-
-### 秒杀笔记 · 知识点 · 口诀（2026-11-16）
-
-- 写在 `_build/notes/paper_notes/<卷>.json`：`{题号: {m 秒杀, x 打个比方, k 口诀, n 新口径, lk, lk2}}`；分析题 `{g: [每问答题骨架], p: 卷面要点, k, n, lk, lk2}`。值可含 HTML 与六色类名（`.kw/.kd/.kt/.km/.kx/.kn`），用单引号写属性。`build_papers.py` 合进 `data_papers.js` 的 `mk` / `lk` 字段。
-- `lk` 写 `"习概_第6章#d7"`（省掉 `讲义/` 和 `.html`），`0`＝不挂（纯时政）。选节辅助：`python3 _build/tools/paper_lk.py` 按题面与讲义正文的字二元组相似度 ＋ 相似 1000 题已登记的知识点给每题前 3 个候选（写 `_build/work/paper_lk_auto.json`，只留本地）；`kw.py 词…` 查某个词出现在哪些讲义节。现有笔记里的 `lk` 已全部写成显式路径，重建不依赖本地候选文件。
-- 写笔记用的紧凑通读稿：`python3 _build/tools/dump_notes.py 卷 [起 止] [解析截断字数]`（带三个候选节）。
-- 口径：时政与新提法以 2025-10 二十届四中全会、2026 年两会（「十五五」规划纲要、生态环境法典、民族团结进步促进法、国家发展规划法）、2026-10 二十届五中全会为准；旧书提法过时的写在 `n`（如法律部门已由 7 个增为 8 个、脱贫攻坚过渡期已结束、《习近平法治思想学习纲要》2025 年版为「十二个坚持」），**不改原题原文**。
-- 收尾检查：每题都有笔记、非时政题都有知识点（构建打印 `notes missing` / `no lk` 都为空）；笔记里的答案字母与 `ans` 一致；行内标签配平。2026 真题 5 道分析题书上没有答案，`g/p` 是本站按教材原理整理的骨架，页面已注明。
-
-### 押题卷（`kind: yt`）
-
-- 每套一个 `_build/notes/yati/yt-N.json`：`{k, name, sub, qs:[…]}`，38 题、题号分科同真题（构建时断言题号 1–38 齐全、单选一个字母）。
-- 从 1000 题挑的题只写 `{"no": 3, "from": "my-s-75", "x": "…"}`：题干、选项、答案、解析、知识点、⚡秒杀全部取自已校对的题库数据，**不改题**；页面标「1000 题 · 马原单选 75（P..）」。分析题同样可以 `from`（只有 `mz-e-1`、`mz-e-2` 两道题面完整，其余缺页）。
-- 自编题写全 `{no, t, stem, opts, ans, jx, src:"自编", m, x, k, n, lk}`；分析题 `{no, t:"e", stem, asks, ea, g, p, …}`。时政事实只用公开报道能核实的（新华网、人民网、中国政府网），材料末尾注明「本站据……编写」。
-- 选题：`python3 _build/tools/cand1000.py 科 题型 [最短题干] [每章上限]` 列材料型长题干候选，**自动排除已用过的和与肖八 / 真题题面相近的**（肖八有不少题直接取自 1000 题）；`show1000.py id…` 看全文核答案。三套单选答案分布已调成 A/B/C/D 各约 4 个。
-
-## 已知事实
-
-- 1000 题：五科 1148 道选择（马原 184+212 / 毛中特 56+59 / 习概 93+127 / 史纲 129+122 / 思法 66+100）＋ 15 道分析题。答案逐题对齐、零缺号。
-- 试题 PDF 原本缺 12 页（马原分析 P60–64、习概分析 P113–116、史纲分析 P154–156），对应分析题只有答案。
-- 书 P18（马原单选 122–130）原扫描糊掉，9 题人工看图转录。
-- 真题 2024–2026 题型分布三年一致：单选 马4 毛2 习3 史4 思1 时2；多选 马5 毛1 习4 史3 思2 时2；分析 34 马 / 35 毛+习 / 36 史 / 37 思 / 38 时政。
-
-题目与解析版权归原作者，本站仅供个人复习，如有侵权联系即删。
-
-</details>
-
-## 同一套备考工具
-
-[408](https://damocles1-study.github.io/kaoyan-408/) · [英语一](https://damocles1-study.github.io/kaoyan-english/) · [数学一](https://damocles1-study.github.io/math1-review-center/)
+历史试题、教材和原有解析归原权利人所有，仅供个人复习。演示不加载正式题库。艺术主题的图像出处见[素材来源](assets/skin/art/CREDITS.md)。
