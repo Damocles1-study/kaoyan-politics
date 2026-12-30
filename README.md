@@ -1,5 +1,28 @@
 # 政治复盘中心（2027 考研）
 
+[打开复盘中心](https://damocles1-study.github.io/kaoyan-politics/) · [从马原第一章开始](https://damocles1-study.github.io/kaoyan-politics/讲义/马原_导论与第1章.html#d1) · [整卷模考](https://damocles1-study.github.io/kaoyan-politics/套卷/套卷.html) · [查看练习统计](https://damocles1-study.github.io/kaoyan-politics/题库/统计.html)
+
+我备考时用它把讲义和做题放到同一次复习里。借助 AI 维护的五科题库可以按小节练习，也可以整卷自测。
+
+[![从讲义进入三道单选、三道多选，做完返回原位](./docs-preview/guide.svg)](https://damocles1-study.github.io/kaoyan-politics/讲义/马原_导论与第1章.html#d1)
+
+*点图回到第 1 节讲义。图为操作示意。*
+
+**读到「哲学基本问题」，先合上讲义说一遍。「谁是第一性」和「能不能认识世界」分别划分哪两种观点？**
+
+在这一节末尾点「本节一起刷」，会取出相关的 3 道单选和 3 道多选。答完点「回讲义原位」，刚才的段落和已做题数就在眼前。只想练某种题型，可以直接点旁边的题号。
+
+## 备考中逐步调整的功能
+
+第一版从五科题库和马原讲义起步。讲义逐渐补齐后，每一节都需要能带着题号进入练习，再回到原来的阅读位置。题库文字也经过校对，比对 PDF 文字层、图像识别结果与原书页图后，曾集中订正 95 处。遇到仍有疑问的字词，按「对照习题本」提示复核。后来这套往返方式也用到了整卷模考，在题目下点「本题知识点」即可查阅对应讲义，关掉后接着看原题。分析题由自己估分。
+
+[首版题库](https://github.com/Damocles1-study/kaoyan-politics/commit/08135bc5220dac5c69d927de02a78ec0656cbb38) · [讲义与练习往返](https://github.com/Damocles1-study/kaoyan-politics/commit/68162affa6cade5039aff50ea2c62fc5e587b458) · [题库校对](https://github.com/Damocles1-study/kaoyan-politics/commit/3230701308fbcc51f2964eae0770e5fdc24e2899) · [套卷内查讲义](https://github.com/Damocles1-study/kaoyan-politics/commit/a01c9ee2794c9a7c414a0ccdbbcb95acb5962934)
+
+## 使用与维护手册
+
+<details>
+<summary>展开目录、离线使用、题库结构和历次调整</summary>
+
 纯静态网站，离线可跑、无外部依赖。线上：<https://damocles1-study.github.io/kaoyan-politics/>
 
 ## 目录
@@ -113,3 +136,9 @@ python3 _build/tools/build_papers.py      # 只改了校对时跑这一句
 - 真题 2024–2026 题型分布三年一致：单选 马4 毛2 习3 史4 思1 时2；多选 马5 毛1 习4 史3 思2 时2；分析 34 马 / 35 毛+习 / 36 史 / 37 思 / 38 时政。
 
 题目与解析版权归原作者，本站仅供个人复习，如有侵权联系即删。
+
+</details>
+
+## 同一套备考工具
+
+[408](https://damocles1-study.github.io/kaoyan-408/) · [英语一](https://damocles1-study.github.io/kaoyan-english/) · [数学一](https://damocles1-study.github.io/math1-review-center/)

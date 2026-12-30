@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="408" viewBox="0 0 1000 408" role="img" aria-labelledby="title desc">
+<title id="title">马原讲义与六道题之间的往返</title>
+<desc id="desc">从哲学基本问题进入单选 9 到 11 和多选 3、4、9，做完回到讲义原处。</desc>
+<g font-family="Microsoft YaHei, PingFang SC, Heiti SC, sans-serif">
+<rect x="0" y="0" width="1000" height="408" rx="20" fill="#fbf6ef" />
+<rect x="38" y="33" width="6" height="34" rx="3" fill="#a33634" />
+<text x="60" y="61" fill="#462f32" font-size="33" font-weight="700" text-anchor="start">读完一节，做完六题，回到原段落</text>
+<text x="960" y="58" fill="#795f54" font-size="18" font-weight="500" text-anchor="end">政治 · 马原  /  操作示意</text>
+<path d="M38 92H962" fill="none" stroke="#795f54" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/>
+<rect x="51" y="130" width="363" height="248" rx="12" fill="#eadfce" />
+<rect x="39" y="117" width="363" height="249" rx="12" fill="#fffdf9" stroke="#ddcdb9" stroke-width="1.5"/>
+<rect x="63" y="118" width="24" height="41" rx="0" fill="#a33634" />
+<path d="M63 159L75 150L87 159Z" fill="#fffdf9"/>
+<text x="105" y="153" fill="#462f32" font-size="23" font-weight="700" text-anchor="start">讲义  /  哲学基本问题</text>
+<path d="M62 174H379" fill="none" stroke="#e0d5c7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="64" y="213" fill="#462f32" font-size="22" font-weight="600" text-anchor="start">谁是第一性？</text>
+<text x="64" y="252" fill="#462f32" font-size="22" font-weight="600" text-anchor="start">能不能认识世界？</text>
+<rect x="63" y="284" width="314" height="56" rx="10" fill="#912d30" />
+<text x="220" y="320" fill="#ffffff" font-size="22" font-weight="700" text-anchor="middle">本节一起刷  ·  6 题</text>
+<path d="M377 312H448Q470 312 470 290V194Q470 175 490 175H535" fill="none" stroke="#a33634" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(535 175) rotate(0)" d="M-11 -7L0 0L-11 7" fill="none" stroke="#a33634" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="558" y="148" fill="#795f54" font-size="20" font-weight="600" text-anchor="start">单选</text>
+<text x="558" y="235" fill="#795f54" font-size="20" font-weight="600" text-anchor="start">多选</text>
+<circle cx="692" cy="146" r="31" fill="#fae0ce"/>
+<text x="692" y="154" fill="#a33634" font-size="23" font-weight="700" text-anchor="middle">9</text>
+<rect x="661" y="195" width="62" height="62" rx="11" fill="#dbece3" />
+<text x="692" y="235" fill="#21634f" font-size="23" font-weight="700" text-anchor="middle">3</text>
+<circle cx="799" cy="146" r="31" fill="#fae0ce"/>
+<text x="799" y="154" fill="#a33634" font-size="23" font-weight="700" text-anchor="middle">10</text>
+<rect x="768" y="195" width="62" height="62" rx="11" fill="#dbece3" />
+<text x="799" y="235" fill="#21634f" font-size="23" font-weight="700" text-anchor="middle">4</text>
+<circle cx="906" cy="146" r="31" fill="#fae0ce"/>
+<text x="906" y="154" fill="#a33634" font-size="23" font-weight="700" text-anchor="middle">11</text>
+<rect x="875" y="195" width="62" height="62" rx="11" fill="#dbece3" />
+<text x="906" y="235" fill="#21634f" font-size="23" font-weight="700" text-anchor="middle">9</text>
+<path d="M939 242V320Q939 349 909 349H447" fill="none" stroke="#286a57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(447 349) rotate(180)" d="M-11 -7L0 0L-11 7" fill="none" stroke="#286a57" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="686" y="316" fill="#215f4d" font-size="22" font-weight="600" text-anchor="middle">回讲义原位，核对已做题数</text>
+</g>
+</svg>
