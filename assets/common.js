@@ -5,8 +5,12 @@
   var KW = '.kw,.kd,.kt,.km,.kx,.kn,u.k';
   var COLORS = [['kw','红·必背'],['kd','蓝·概念'],['kt','紫·时人著'],['km','绿·方法'],['kx','橙·易错'],['kn','金·数字']];
   function ready(fn){ document.readyState !== 'loading' ? fn() : document.addEventListener('DOMContentLoaded', fn); }
-  function load(k, d){ try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch(e){ return d; } }
-  function save(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+  var demo = document.documentElement.hasAttribute('data-pol-demo');
+  var returnKey = demo ? 'demo_pol_ret' : 'pol_ret';
+  function storage(){ return demo ? sessionStorage : localStorage; }
+  function field(k){ return demo ? 'demo_' + k : k; }
+  function load(k, d){ try { var v = JSON.parse(storage().getItem(field(k))); return v == null ? d : v; } catch(e){ return d; } }
+  function save(k, v){ try { storage().setItem(field(k), JSON.stringify(v)); } catch(e){} }
 
   /* 分段控件：给 .seg 加一个跟着 .on 滑动的白色滑块（iOS Segmented Control 手感） */
   function seg(el){
@@ -156,7 +160,7 @@
     qlinks();
     window.addEventListener('pageshow', function(e){ if (e.persisted) qlinks(); restoreY(); });
     document.addEventListener('click', function(e){
-      if (e.target.closest('a.qlink')) try { sessionStorage.setItem('pol_ret', JSON.stringify({f: location.pathname, y: Math.round(scrollY)})); } catch(err){}
+      if (e.target.closest('a.qlink')) try { sessionStorage.setItem(returnKey, JSON.stringify({f: location.pathname, y: Math.round(scrollY)})); } catch(err){}
     });
   });
 
@@ -173,7 +177,7 @@
   /* 从刷题页「回讲义原位」回来（后退）时，滚回点链接那一刻的位置——不靠浏览器自己恢复，跨页动画会把它弄丢 */
   function restoreY(){
     var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-    var r = null; try { r = JSON.parse(sessionStorage.getItem('pol_ret')); } catch(e){}
+    var r = null; try { r = JSON.parse(sessionStorage.getItem(returnKey)); } catch(e){}
     if (!r || r.f !== location.pathname || !(nav && nav.type === 'back_forward')) return;
     var go = function(){ window.scrollTo({top: r.y, behavior: 'instant'}); };
     go(); requestAnimationFrame(go); setTimeout(go, 120); setTimeout(go, 450);
@@ -205,7 +209,7 @@
       if (all.length > 1 && box.querySelectorAll('a.qlink:not(.sect)').length > 1 && !mixed){
         if (!sa){ sa = document.createElement('a'); sa.className = 'qlink sect'; sa.textContent = '▶ 本节一起刷 · ' + all.length + ' 题'; box.appendChild(sa); }
         var q = new URLSearchParams({p: p0, t: 'all', ch: ch0, ids: all.join(','), back: back}); if (lab) q.set('lab', lab);
-        sa.href = '../题库/刷题.html?' + q.toString(); badge(sa, all);
+        sa.href = (demo ? '../题库/演示.html?' : '../题库/刷题.html?') + q.toString(); badge(sa, all);
       }
     });
   }

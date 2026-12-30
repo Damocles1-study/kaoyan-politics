@@ -12,7 +12,10 @@
  */
 (function(){
   const POL = window.POL || {};
-  const KEY = 'pol_rec_v1', PREF = 'pol_pref_v1', DRAFT = 'pol_exam_v1';
+  const demo = document.documentElement.hasAttribute('data-pol-demo');
+  const storage = () => demo ? sessionStorage : localStorage;
+  const prefix = demo ? 'demo_' : '';
+  const KEY = prefix + 'pol_rec_v1', PREF = prefix + 'pol_pref_v1', DRAFT = prefix + 'pol_exam_v1';
   const TYPES = {s:'单选',m:'多选',e:'分析题'};
   const FMS = ['one','flow','exam','read'], SIZES = [10,20,30,50,0];
   const FM_TIP = {
@@ -21,8 +24,8 @@
     exam: '<b>模考 · 交卷再判</b>：一组全部做完再统一批改，中途不提示对错；交卷后看得分、错题一键再练。',
     read: '<b>背题</b>：答案和解析直接摊开，一页一组快速过，适合二轮记忆和考前翻看。'
   };
-  const load = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch(e){ return {}; } };
-  const save = (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
+  const load = k => { try { return JSON.parse(storage().getItem(k)) || {}; } catch(e){ return {}; } };
+  const save = (k,v) => { try { storage().setItem(k, JSON.stringify(v)); } catch(e){} };
   let rec = load(KEY), pref = load(PREF);
   const $ = s => document.querySelector(s);
   const esc = s => String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -66,7 +69,7 @@
   let n0 = +(qp.get('n') ?? pref.n ?? 20);
   const st = {
     p: qp.get('p') || pref.p || 'my',
-    t: qp.get('t') || pref.t || 's',
+    t: qp.get('t') || pref.t || (demo ? 'all' : 's'),
     ch: qp.get('ch') != null ? qp.get('ch') : (pref.ch != null ? String(pref.ch) : 'all'),
     mode: qp.get('mode') || 'seq',      // 范围：seq 顺序 / undone 未做 / wrong 错题 / rand 随机打乱
     fm: FMS.includes(fm0) ? fm0 : 'one',
@@ -77,12 +80,12 @@
     sect: sectFrom(qp)                  // 从讲义某一节跳来：ids 只刷本节，back 回到那一节
   };
   function sectFrom(qp){
-    const back = qp.get('back') || '', ids = (qp.get('ids') || '').split(',').filter(x => /^[a-z]+-[sme]-\d+$/.test(x));
-    const ok = /^\.\.\/(讲义|背诵)\/[^\/?:]+\.html(#[\w-]+)?$/.test(back);   // 只认站内讲义 / 背诵页，防 javascript: 之类
+    const back = qp.get('back') || (demo ? '../讲义/演示.html#practice' : ''), ids = (qp.get('ids') || '').split(',').filter(x => /^[a-z]+-[sme]-\d+$/.test(x));
+    const ok = demo ? back === '../讲义/演示.html#practice' : /^\.\.\/(讲义|背诵)\/[^\/?:]+\.html(#[\w-]+)?$/.test(back);   // 只认站内讲义 / 背诵页，防 javascript: 之类
     return {ids: ok ? ids : [], back: ok ? back : '', lab: ok ? (qp.get('lab') || '') : '', src: /^\.\.\/背诵/.test(back) ? '背诵卡' : '讲义'};
   }
   const backBtn = (txt, cls) => st.sect.back ? `<a class="btn ${cls||''}" data-back href="${esc(st.sect.back)}">${txt}</a>` : '';
-  const endBack = () => backBtn(st.sect.ids.length ? `✅ 本节刷完 · 回${st.sect.src}原位` : `← 回${st.sect.src}原位`, 'pri');
+  const endBack = () => backBtn(st.sect.ids.length && st.sect.ids.every(id => rec[id]) ? `✅ 本节刷完 · 回${st.sect.src}原位` : `← 回${st.sect.src}原位`, 'pri');
 
   function allQs(){ return Object.values(POL).flatMap(S => S.qs.map(q => Object.assign(q,{_p:S.key}))); }
   function isWrong(q){ const r = rec[q.id]; return r && r.w > 0 && !(r.streak >= 2); }
@@ -105,7 +108,7 @@
 
   function fillSelectors(){
     const ps = $('#selP'), cs = $('#selCh'), ts = $('#selT'), ms = $('#selMode');
-    ps.innerHTML = Object.values(POL).map(S=>`<option value="${S.key}">${S.name}</option>`).join('') + `<option value="all">五科混刷</option>`;
+    ps.innerHTML = Object.values(POL).map(S=>`<option value="${S.key}">${S.name}</option>`).join('') + (demo ? '' : `<option value="all">五科混刷</option>`);
     ps.value = st.p;
     ts.value = st.t; ms.value = st.mode;
     const S = POL[st.p];
@@ -133,10 +136,10 @@
     const acc = ch.length ? Math.round(100*ch.filter(q=>rec[q.id].ok).length/ch.length) : null;
     let h = `共 <b>${L.length}</b> 题 · 已做 <b>${d}</b> · 正确率 <b>${acc==null?'—':acc+'%'}</b>`
       + (st.fm!=='one' && L.length ? ` · 分 <b>${gcount()}</b> 组` : '')
-      + (window.PolUI && PolUI.dailyLog ? (() => { const d = PolUI.dailyLog()[PolUI.dayKey()]; return ` · 今天已刷 <b>${d ? d.n : 0}</b> 题 <a href="统计.html">趋势 →</a>`; })() : '')
-      + (st.t==='s'?' <span class="note">（肖：单选 ≥70% 达标）</span>':st.t==='m'?' <span class="note">（肖：多选 50–55% 达标）</span>':'');
-    if (st.sect.back) h += `<div class="from"><span>📖 ${st.sect.ids.length ? `只刷${st.sect.src === '讲义' ? '讲义本节' : '这张背诵卡关联的'} <b>${st.sect.ids.length}</b> 题` : `从${st.sect.src}跳来`}${st.sect.lab ? ' · ' + esc(st.sect.lab) : ''}</span>`
-      + `<span class="acts">${backBtn(`← 回${st.sect.src}原位`, 'sm pri')}${st.sect.ids.length ? '<button class="btn sm" id="sectAll">刷整章</button>' : ''}</span></div>`;
+      + (!demo && window.PolUI && PolUI.dailyLog ? (() => { const d = PolUI.dailyLog()[PolUI.dayKey()]; return ` · 今天已刷 <b>${d ? d.n : 0}</b> 题 <a href="统计.html">趋势 →</a>`; })() : '')
+      + (demo ? ' · 仅记录本页演示' : st.t==='s'?' <span class="note">（肖：单选 ≥70% 达标）</span>':st.t==='m'?' <span class="note">（肖：多选 50–55% 达标）</span>':'');
+    if (st.sect.back) h += `<div class="from"><span>📖 ${st.sect.ids.length ? `只刷${st.sect.src === '讲义' ? '讲义本节' : '这张背诵卡关联的'} <b>${st.sect.ids.length}</b> 题` : demo ? '图书馆的队伍为什么变短了？' : `从${st.sect.src}跳来`}${st.sect.lab ? ' · ' + esc(st.sect.lab) : ''}</span>`
+      + `<span class="acts">${backBtn(`← 回${st.sect.src}原位`, 'sm pri')}${st.sect.ids.length && (!demo || st.sect.ids.length < allQs().length) ? `<button class="btn sm" id="sectAll">${demo ? '全部三题' : '刷整章'}</button>` : ''}</span></div>`;
     if (st.custom) h += `<div class="redo">🔁 错题再练 · ${L.length} 题<button class="btn sm" id="exitRedo">退出再练</button></div>`;
     $('#bar').innerHTML = h;
     const sa = $('#sectAll'); if (sa) sa.onclick = dropSect;
@@ -161,7 +164,7 @@
     const tag = q.tag ? `<span class="pill gold">${esc(q.tag)}</span>` : '';
     /* 累计对错：n 次作答里错了 w 次，其余都算对（老记录不用迁移） */
     const hist = r && !hideHist ? `<span class="pill ${r.ok?'green':'red'}" title="累计作答 ${r.n} 次：对 ${Math.max(0,r.n-(r.w||0))} 次、错 ${r.w||0} 次；最近一次${r.ok?'做对':'做错'}">做过 ${r.n} 次 · ✔${Math.max(0,r.n-(r.w||0))} ✘${r.w||0}</span>` : '';
-    return `<div class="qmeta">${idx?`<span class="qidx">${idx}</span>`:''}<span class="subj ${q._p}">${S.short}</span><span class="pill">${esc(S.chapters[q.ch]||'')}</span><span class="qno">${TYPES[q.t]} 第 ${q.no} 题</span><span class="pill">书 P${q.page}</span>${tag}${hist}</div>`;
+    return `<div class="qmeta">${idx?`<span class="qidx">${idx}</span>`:''}<span class="subj ${q._p}">${S.short}</span><span class="pill">${esc(S.chapters[q.ch]||'')}</span><span class="qno">${TYPES[q.t]} 第 ${q.no} 题</span>${demo ? '' : `<span class="pill">书 P${q.page}</span>`}${tag}${hist}</div>`;
   }
   /* res：null＝可作答（sel 为已勾选字母）；{pick}＝已判；{read:true}＝背题直接标答案 */
   function optsHTML(q, sel, res){
@@ -191,8 +194,8 @@
     let h = '';
     if (q.my) h += `<div class="miao">${q.my}</div>`;
     if (q.t === 'e' && q.ea) h += `<div class="ea"><div class="eh">📕 参考答案（肖·解析分册）<span class="note">——大题要背的是这里的<b>要点句</b>，不是材料</span></div>${hl(q.ea)}</div>`;
-    if (q.jx) h += `<div class="jx"><div class="eh">📕 肖·简析</div>${hl(q.jx)}</div>`;
-    if (q.db) h += `<div class="db"><div class="eh">📌 肖·点拨</div>${hl(q.db)}</div>`;
+    if (q.jx) h += `<div class="jx"><div class="eh">${demo ? '选项解析' : '📕 肖·简析'}</div>${hl(q.jx)}</div>`;
+    if (q.db) h += `<div class="db"><div class="eh">${demo ? '回看这一步' : '📌 肖·点拨'}</div>${hl(q.db)}</div>`;
     if (q.jj) h += `<div class="jj"><div class="eh">📗 精讲原文 · ${esc(q.jj.p)}</div>${q.jj.h ? `<div class="jjh">${esc(q.jj.h)}</div>` : ''}${hl(q.jj.t)}`
       + (!q.jx && !q.db ? `<div class="note">书上这题只给了答案和出处，这是出处那一段的原文（本机识别，挑了与本题相关的句子，「……」处有删节）。</div>` : '') + `</div>`;
     if (q.lk) { const [u,tt] = q.lk.split('|'); h += `<a class="lk" href="../${u}">📖 本题知识点：${esc(tt)} →</a>`; }
@@ -277,7 +280,18 @@
     if (st.fm === 'exam'){ const d = load(DRAFT); if (d.gkey === gkey && Date.now()-d.t0 < 12*3600e3){ s.picks = d.picks || {}; s.t0 = d.t0; } }
     st.sess = s; return s;
   }
-  function saveDraft(){ const s = st.sess; if (s && !s.submitted) save(DRAFT, {gkey:s.gkey, picks:s.picks, t0:s.t0}); }
+  // 背题、连刷也有 sess，离开页面时不能把它们写进未交模考。
+  function saveDraft(){
+    const s = st.sess;
+    if (st.fm !== 'exam' || !s || s.submitted) return;
+    if (!Object.values(s.picks).some(Boolean) && load(DRAFT).gkey !== s.gkey) return;
+    save(DRAFT, {gkey:s.gkey, picks:s.picks, t0:s.t0});
+  }
+  function removeOwnDraft(s){
+    if (s && load(DRAFT).gkey === s.gkey) {
+      try { storage().removeItem(DRAFT); } catch(e){}
+    }
+  }
   function cardHTML(q, k, s, G){
     const last = k === G.length-1;
     const more = last ? (st.g < gcount()-1 ? `<div class="act"><button class="btn sm" data-a="ngroup">下一组 →</button></div>` : st.sect.back ? `<div class="act">${endBack()}</div>` : '')
@@ -361,7 +375,7 @@
     const j = st.g + d; if (j < 0 || j >= gcount()) return;
     const s = st.sess;
     if (st.fm === 'exam' && s && !s.submitted && Object.values(s.picks).some(Boolean) && !confirm('这一组还没交卷，切换会丢掉已选的答案。确定切换？')) return;
-    if (st.fm === 'exam' && s && !s.submitted) { try { localStorage.removeItem(DRAFT); } catch(e){} }
+    if (st.fm === 'exam' && s && !s.submitted) { removeOwnDraft(s); }
     st.g = j; st.sess = null; st.onlyWrong = false; render();
     window.scrollTo({top:0, behavior:'smooth'});
   }
@@ -390,7 +404,7 @@
       if (q.t === 's'){ sn++; if (ok) so++; } else { mn++; if (ok) mo++; }
     });
     Object.assign(s, {submitted:true, score, total, so, sn, mo, mn, wrong, auto, used:Math.floor((Date.now()-s.t0)/1000)});
-    try { localStorage.removeItem(DRAFT); } catch(e){}
+    removeOwnDraft(s);
     st.onlyWrong = false; stat(); renderBatch();
     window.scrollTo({top:0, behavior:'smooth'});
   }
@@ -401,7 +415,7 @@
     box.innerHTML = `<section class="card drop-in"><h2>本组成绩</h2><div class="sum"><div class="ring" id="ring" style="--rc:var(--${c})"><span>${acc}%<small>得分率</small></span></div>
       <div class="info"><div class="big">${s.score} <span class="note">/ ${s.total} 分</span></div>
       ${[s.sn ? `单选 <b>${s.so}</b>/${s.sn}` : '', s.mn ? `多选 <b>${s.mo}</b>/${s.mn}` : '', `用时 <b>${mmss(s.used)}</b>${s.auto?'（到时自动交卷）':''}`].filter(Boolean).join(' · ')}
-      <p class="note">按真题计分：单选 1 分、多选 2 分（少选多选都不得分）。肖的达标线：单选 ≥70%、多选 50–55%。</p>
+      <p class="note">${demo ? '演示计分，单选 1 分，多选全部选对得 2 分。' : '按真题计分：单选 1 分、多选 2 分（少选多选都不得分）。肖的达标线：单选 ≥70%、多选 50–55%。'}</p>
       <div class="act">${s.wrong.length ? `<button class="btn pri" data-x="redo">🔁 错题再练（${s.wrong.length}）</button><button class="btn" data-x="only">${st.onlyWrong?'显示全部':'只看错题'}</button>` : '<span class="pill green">🎉 本组全对</span>'}${st.g < gcount()-1 ? '<button class="btn" data-x="next">下一组 →</button>' : endBack()}</div></div></div></section>`;
     requestAnimationFrame(() => requestAnimationFrame(() => { const r = $('#ring'); if (r) r.style.setProperty('--p', acc); }));
     box.querySelectorAll('[data-x]').forEach(b => b.onclick = () => {
@@ -426,7 +440,7 @@
       if (st.fm === 'exam'){ if (!s.submitted) c = s.picks[q.id] ? 'a' : ''; else if (q.t !== 'e') c = (s.picks[q.id]||'') === q.ans ? 'g' : 'r'; }
       else if (st.fm === 'flow'){ const j = s.judged[q.id]; if (j != null) c = q.t === 'e' ? 'a' : j === q.ans ? 'g' : 'r'; }
       else { const r = rec[q.id]; c = !r ? '' : r.ok ? 'g' : 'r'; }
-      return `<button class="gi ${c}" data-k="${k}" title="书上第 ${q.no} 题">${k+1}</button>`; }).join('');
+      return `<button class="gi ${c}" data-k="${k}" title="${demo ? '演示' : '书上'}第 ${q.no} 题">${k+1}</button>`; }).join('');
     g.querySelectorAll('.gi').forEach(b => b.onclick = () => scrollToCard(+b.dataset.k));
   }
 
@@ -445,6 +459,7 @@
   function dropSect(){
     if (!st.sect.ids.length) return;
     st.sect.ids = []; const u = new URL(location.href); u.searchParams.delete('ids'); history.replaceState(null, '', u);
+    if(demo){ st.t='all'; fillSelectors(); savePref(); }
     reset(); buildList(); render();
   }
 

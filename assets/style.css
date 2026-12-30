@@ -306,6 +306,11 @@ body.recite .tocpop{bottom:190px}
 ::view-transition-new(root){animation:vt-wipe .42s cubic-bezier(.7,0,.25,1) both}
 @keyframes vt-out{to{transform:translateX(-4%);filter:brightness(.92)}}
 @keyframes vt-wipe{from{clip-path:polygon(130% -10%,130% -10%,110% 110%,110% 110%)}to{clip-path:polygon(-10% -10%,130% -10%,110% 110%,-30% 110%)}}
+/* 长表格被旋转时会把手机页面短暂撑宽。窄屏保留淡入和纵向位移。 */
+@keyframes card-in-narrow{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (max-width:640px) and (prefers-reduced-motion:no-preference){
+  .wrap>section.card{animation-name:card-in-narrow}
+}
 @keyframes slam{0%{opacity:0;transform:translateY(16px) rotate(-.8deg) scale(.97)}62%{opacity:1;transform:translateY(-3px) rotate(.25deg) scale(1.006)}100%{opacity:1;transform:none}}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 @keyframes pop{0%{opacity:0;transform:scale(.85) rotate(-2deg)}70%{opacity:1;transform:scale(1.03) rotate(.5deg)}100%{transform:none}}
