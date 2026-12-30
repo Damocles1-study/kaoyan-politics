@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-pol-demo>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#e2231a">
+<title>原创小节练习 · 政治复盘中心</title>
+<link rel="stylesheet" href="../assets/style.css?v=mobile2">
+<link rel="stylesheet" href="practice.css?v=1">
+<style>@view-transition{navigation:none}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">政治复盘中心</a> · 原创练习 · 当前标签页内保存</div>
+  <section class="card ctrl">
+    <div class="tools">
+      <select id="selP" aria-label="科目"></select>
+      <select id="selT" aria-label="题型"><option value="s">单选</option><option value="m">多选</option><option value="all">全部题型</option></select>
+      <select id="selCh" aria-label="章节"></select>
+      <select id="selMode" aria-label="范围"><option value="seq">顺序</option><option value="undone">只刷没做过的</option><option value="wrong">错题本（连对2次出本）</option><option value="rand">随机打乱</option></select>
+    </div>
+    <div class="row2">
+      <div class="seg" id="fmSeg" role="tablist" aria-label="刷题方式">
+        <button data-f="one">逐题</button><button data-f="flow">连刷</button><button data-f="exam">模考</button><button data-f="read">背题</button>
+      </div>
+      <select id="selN" aria-label="每组题数"><option value="10">每组 10 题</option><option value="20">每组 20 题</option><option value="30">每组 30 题</option><option value="50">每组 50 题</option><option value="0">整章一页</option></select>
+      <button class="btn sm" id="gridBtn">▦ 题号</button>
+    </div>
+    <div class="opts2" id="opts2"></div>
+    <p class="fmtip" id="fmTip"></p>
+    <div id="bar"></div>
+    <div id="grid" hidden></div>
+  </section>
+  <div id="sum"></div>
+  <div id="q"></div>
+  <div id="list"></div>
+  <p class="note">原创练习，情境和数字均为虚构。切换刷题方式可练习逐题作答、连刷、模考和背题。和正式题库分开保存。</p>
+</div>
+<div id="nav"></div>
+<script src="demo.js"></script>
+<script src="../assets/common.js?v=demo1"></script>
+<script src="engine.js?v=draft2"></script>
+<script>PolEngine.init();</script>
+</body>
+</html>
